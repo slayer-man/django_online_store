@@ -37,5 +37,31 @@
         "created_at": "2026-12-07T08:46:08.226Z",
         "updated_at": "2026-12-07T08:46:08.226Z"
     }
+},
+{
+    "model": "catalog.product",
+    "pk": 5,
+    "fields": {
+        "name": "от-аналитик",
+        "description": "налитика продаж в Telegram",
+        "image": "",
+        "category": 1,
+        "price": "11000.00",
+        "created_at": "2026-12-07T09:21:13.419Z",
+        "updated_at": "2026-12-07T09:21:13.419Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 6,
+    "fields": {
+        "name": "CRM-интегратор",
+        "description": "втоматическая передача заявок",
+        "image": "",
+        "category": 1,
+        "price": "18500.00",
+        "created_at": "2026-12-07T09:21:13.428Z",
+        "updated_at": "2026-12-07T09:21:13.428Z"
+    }
 }
 ]

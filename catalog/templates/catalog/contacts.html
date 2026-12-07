@@ -27,15 +27,15 @@
                     <table class="table table-striped">
                         <tr>
                             <td class="w-25">Страна</td>
-                            <td>Россия</td>
+                            <td>{{ contact.country|default:"Россия" }}</td>
                         </tr>
                         <tr>
                             <td class="w-25">ИНН</td>
-                            <td>12-3456789</td>
+                            <td>{{ contact.inn|default:"12-3456789" }}</td>
                         </tr>
                         <tr>
                             <td class="w-25">Адрес</td>
-                            <td>Алтайский край, Бийский район, поселок Амурский, ул. Солнечная, д. 34</td>
+                            <td>{{ contact.address|default:"Алтайский край, Бийский район, поселок Амурский, ул. Солнечная, д. 34" }}</td>
                         </tr>
                     </table>
                 </div>
@@ -46,15 +46,13 @@
                 <div class="card-header">
                     <h4 class="my-0 font-weight-normal">Свяжитесь с нами</h4>
                 </div>
-                    <div class="card-body">
-                        {% if success %}
-                            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                                Спасибо, <strong>{{ name }}</strong>! Ваше сообщение успешно отправлено.
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <div class="card-body">
+                    {% if success %}
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            Спасибо, <strong>{{ name }}</strong>! Ваше сообщение успешно отправлено.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     {% endif %}
-                    <form method="post" action="" class="form-floating">
-                        {% csrf_token %}
 
                     <form method="post" action="" class="form-floating">
                         {% csrf_token %}
@@ -71,7 +69,6 @@
                             <textarea name="message" class="form-control" id="message" placeholder="Ваше сообщение" required></textarea>
                         </div>
                         <button type="submit" class="btn btn-lg btn-block btn-outline-primary">Отправить</button>
-                        </form>
                     </form>
                 </div>
             </div>
@@ -109,7 +106,5 @@
         </div>
     </footer>
 </div>
-
-<script src="https://jsdelivr.net"></script>
 </body>
 </html>
