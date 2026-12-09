@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ product.name }} — Skystore</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom box-shadow">
+    <h5 class="my-0 mr-md-auto font-weight-normal">Skystore</h5>
+    <nav class="ms-5">
+        <a class="p-2 btn btn-outline-primary" href="{% url 'catalog:home' %}">Каталог</a>
+        <a class="p-2 btn btn-outline-primary" href="{% url 'catalog:contacts' %}">Контакты</a>
+    </nav>
+</div>
+
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ product.name }} — Skystore{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card mb-4 box-shadow">
+        <div class="row g-0">
+            <div class="col-md-5">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="img-fluid rounded-start" alt="{{ product.name }}">
+                {% else %}
+                    <div class="d-flex align-items-center justify-content-center bg-light text-muted h-100 p-5">
+                        Изображение отсутствует
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-md-7">
+                <div class="card-body">
+                    <h2 class="card-title">{{ product.name }}</h2>
+                    <p class="text-muted">Категория: {{ product.category.name }}</p>
+                    <h3 class="text-primary my-3">{{ product.price }} ₽</h3>
+                    <p class="card-text">{{ product.description|default:"Описание отсутствует" }}</p>
+                    <hr>
+                    <p class="card-text mb-1">
+                        <small class="text-muted">Дата создания: {{ product.created_at|date:"d.m.Y H:i" }}</small>
+                    </p>
+                    <p class="card-text">
+                        <small class="text-muted">Последнее обновление: {{ product.updated_at|date:"d.m.Y H:i" }}</small>
+                    </p>
+                    <a href="{% url 'catalog:home' %}" class="btn btn-outline-secondary mt-3">← Вернуться в каталог</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>
