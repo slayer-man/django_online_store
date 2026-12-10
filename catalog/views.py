@@ -1,47 +1,44 @@
-from django.core.paginator import Paginator
-from django.shortcuts import render, get_object_or_404, redirect
+from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, CreateView, TemplateView
 from catalog.models import Product, Contact
 from catalog.forms import ProductForm
 
 
-def home(request):
-    products_list = Product.objects.all()
-    paginator = Paginator(products_list, 3)  # По 3 товара на страницу
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
-    return render(request, 'catalog/home.html', {'page_obj': page_obj})
+class ProductListView(ListView):
+    model = Product
+    template_name = 'catalog/home.html'
+    paginate_by = 3
 
 
-def product_detail(request, pk):
-    product = get_object_or_404(Product, pk=pk)
-    return render(request, 'catalog/product_detail.html', {'product': product})
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = 'catalog/product_detail.html'
+    context_object_name = 'product'
 
 
-def product_create(request):
-    if request.method == 'POST':
-        form = ProductForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('catalog:home')
-    else:
-        form = ProductForm()
-    return render(request, 'catalog/product_form.html', {'form': form})
+class ProductCreateView(CreateView):
+    model = Product
+    form_class = ProductForm
+    template_name = 'catalog/product_form.html'
+    success_url = reverse_lazy('catalog:home')
 
 
-def contacts(request):
-    contact_info = Contact.objects.last()
-    context = {
-        'success': False,
-        'contact': contact_info,
-    }
+class ContactsView(TemplateView):
+    template_name = 'catalog/contacts.html'
 
-    if request.method == 'POST':
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['contact'] = Contact.objects.last()
+        context['success'] = False
+        return context
+
+    def post(self, request, *args, **kwargs):
         name = request.POST.get('name')
         phone = request.POST.get('phone')
         message = request.POST.get('message')
         print(f'Сообщение от {name} ({phone}): {message}')
 
+        context = self.get_context_data(**kwargs)
         context['success'] = True
         context['name'] = name
-
-    return render(request, 'catalog/contacts.html', context)
+        return self.render_to_response(context)
