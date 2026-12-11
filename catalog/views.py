@@ -1,12 +1,12 @@
 from django.core.paginator import Paginator
 from django.shortcuts import render, get_object_or_404, redirect
-from catalog.models import Product, Contact
+from catalog.models import Product, Contact, Feedback
 from catalog.forms import ProductForm
 
 
 def home(request):
     products_list = Product.objects.all()
-    paginator = Paginator(products_list, 3)  # По 3 товара на страницу
+    paginator = Paginator(products_list, 3)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
     return render(request, 'catalog/home.html', {'page_obj': page_obj})
@@ -39,7 +39,12 @@ def contacts(request):
         name = request.POST.get('name')
         phone = request.POST.get('phone')
         message = request.POST.get('message')
-        print(f'Сообщение от {name} ({phone}): {message}')
+
+        Feedback.objects.create(
+            name=name,
+            phone=phone,
+            message=message
+        )
 
         context['success'] = True
         context['name'] = name
