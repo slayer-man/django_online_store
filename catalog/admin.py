@@ -1,11 +1,12 @@
 from django.contrib import admin
-from catalog.models import Category, Product, Contact
+from catalog.models import Product, Category, Contact, Feedback
 
 
-@admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name')
-    search_fields = ('name', 'description')
+@admin.register(Feedback)
+class FeedbackAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'phone', 'created_at')
+    search_fields = ('name', 'phone', 'message')
+    readonly_fields = ('created_at',)
 
 
 @admin.register(Product)
