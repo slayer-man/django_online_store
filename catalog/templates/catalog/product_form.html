@@ -1,6 +1,6 @@
 {% extends 'catalog/base.html' %}
 
-{% block title %}Добавить товар — Skystore{% endblock %}
+{% block title %}{% if object %}Редактирование товара{% else %}Добавление товара{% endif %} — Skystore{% endblock %}
 
 {% block content %}
 <div class="container mt-5">
@@ -8,13 +8,28 @@
         <div class="col-md-6">
             <div class="card box-shadow">
                 <div class="card-header">
-                    <h4 class="my-0 font-weight-normal">Добавление нового товара</h4>
+                    <h4 class="my-0 font-weight-normal">
+                        {% if object %}Редактировать товар{% else %}Добавить новый товар{% endif %}
+                    </h4>
                 </div>
                 <div class="card-body">
                     <form method="post" enctype="multipart/form-data">
                         {% csrf_token %}
-                        {{ form.as_p }}
-                        <button type="submit" class="btn btn-primary w-100 mt-3">Сохранить товар</button>
+                        {% for field in form %}
+                            <div class="mb-3 {% if field.field.widget.input_type == 'checkbox' %}form-check{% endif %}">
+                                {% if field.field.widget.input_type == 'checkbox' %}
+                                    {{ field }}
+                                    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {% else %}
+                                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                    {{ field }}
+                                {% endif %}
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">{{ field.errors }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Сохранить</button>
                         <a href="{% url 'catalog:home' %}" class="btn btn-outline-secondary w-100 mt-2">Отмена</a>
                     </form>
                 </div>
