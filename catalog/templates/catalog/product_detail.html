@@ -29,6 +29,11 @@
                         <small class="text-muted">Последнее обновление: {{ product.updated_at|date:"d.m.Y H:i" }}</small>
                     </p>
                     <a href="{% url 'catalog:home' %}" class="btn btn-outline-secondary mt-3">← Вернуться в каталог</a>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="{% url 'catalog:home' %}" class="btn btn-outline-secondary">← Вернуться в каталог</a>
+                        <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-outline-warning">Редактировать</a>
+                        <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn-outline-danger">Удалить</a>
+                    </div>
                 </div>
             </div>
         </div>
