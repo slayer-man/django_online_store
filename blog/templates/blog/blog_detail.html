@@ -18,8 +18,12 @@
             <hr>
             <div class="d-flex gap-2">
                 <a href="{% url 'blog:blog_list' %}" class="btn btn-outline-secondary">← Назад к списку статей</a>
+                {% if perms.blog.change_blog %}
                 <a href="{% url 'blog:blog_update' blog.pk %}" class="btn btn-outline-warning">Редактировать</a>
+                {% endif %}
+                {% if perms.blog.delete_blog %}
                 <a href="{% url 'blog:blog_delete' blog.pk %}" class="btn btn-outline-danger">Удалить</a>
+                {% endif %}
             </div>
         </div>
     </div>
