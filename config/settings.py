@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'django_browser_reload',
     'catalog',
     'blog',
+    'users',
 ]
 
 
@@ -132,3 +133,7 @@ DEFAULT_FROM_EMAIL = 'noreply@skystore.local'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+AUTH_USER_MODEL = 'users.User'
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'catalog:home'
+LOGOUT_REDIRECT_URL = 'catalog:home'
