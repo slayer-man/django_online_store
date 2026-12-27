@@ -6,7 +6,9 @@
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
     <h1 class="display-4">Блог Skystore</h1>
     <p class="lead">Полезные статьи, обзоры плагинов и новости разработки</p>
+    {% if perms.blog.add_blog %}
     <a href="{% url 'blog:blog_create' %}" class="btn btn-success mt-2">+ Написать статью</a>
+    {% endif %}
 </div>
 
 <div class="container">
