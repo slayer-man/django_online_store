@@ -1,17 +1,34 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin
-from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy, reverse
 from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
-from catalog.models import Product, Contact
+from catalog.models import Product, Category, Contact
 from catalog.forms import ProductForm
+from catalog.services import get_products_from_cache, get_products_by_category
 
 class ProductListView(ListView):
     model = Product
     template_name = 'catalog/home.html'
     paginate_by = 3
     ordering = ['id']
+
+    def get_queryset(self):
+        return get_products_from_cache()
+
+class CategoryProductsListView(ListView):
+    model = Product
+    template_name = 'catalog/category_products.html'
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        category_id = self.kwargs.get('pk')
+        return get_products_by_category(category_id)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['category'] = get_object_or_404(Category, pk=self.kwargs.get('pk'))
+        return context
 
 class ProductDetailView(LoginRequiredMixin, DetailView):
     model = Product
